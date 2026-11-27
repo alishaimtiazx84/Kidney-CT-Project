@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KidneyScan AI</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
+--bg:#f4f7fb;--card:#fff;--tx:#14213d;--mut:#5c6b83;--bd:#dbe3ef;--ac:#0f766e;--acx:#fff;--err:#b42318;--errbg:#fef3f2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1522;--card:#17202f;--tx:#e8eef8;--mut:#9aa9c0;--bd:#2a3649;--ac:#2dd4bf;--acx:#06201d;--err:#fda29b;--errbg:#3a1714}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1522;--card:#17202f;--tx:#e8eef8;--mut:#9aa9c0;--bd:#2a3649;--ac:#2dd4bf;--acx:#06201d;--err:#fda29b;--errbg:#3a1714}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.brand{font-weight:800;font-size:1.2rem;text-decoration:none;color:var(--tx)}.brand span{color:var(--ac)}
+nav{background:var(--card);border-bottom:1px solid var(--bd);padding:10px 16px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+nav .sp{flex:1}
+nav a.l{color:var(--mut);text-decoration:none;padding:6px 12px;border-radius:8px;font-size:.92rem}
+nav a.on{background:var(--ac);color:var(--acx)}
+nav .u{font-size:.85rem;color:var(--mut);margin-right:6px}
+main{max-width:960px;margin:auto;padding:16px 16px 40px;display:grid;gap:16px}
+h2{margin:0 0 4px;font-size:1.4rem}p.s{margin:0;color:var(--mut);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.auth{max-width:400px;margin:24px auto 0}.auth label{display:block;font-size:.85rem;color:var(--mut);margin:12px 0 4px}
+input[type=text],input[type=email],input[type=password]{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+a.t{color:var(--ac);cursor:pointer;font-weight:600}
+#drop{border:2px dashed var(--bd);border-radius:12px;padding:28px 12px;text-align:center;cursor:pointer;color:var(--mut)}
+#drop.over{border-color:var(--ac);background:rgba(45,212,191,.08)}
+#drop b{color:var(--tx);display:block;font-size:1.05rem}
+button{font:inherit;border:0;border-radius:10px;padding:12px 20px;background:var(--ac);color:var(--acx);font-weight:600;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}button.ghost{background:transparent;color:var(--mut);border:1px solid var(--bd)}button.w{width:100%;margin-top:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+#prevbox{display:flex;gap:14px;align-items:center;margin-top:14px}
+#prev{width:110px;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--bd);background:#000}
+.err{background:var(--errbg);color:var(--err);border:1px solid var(--err);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.stat{border:1px solid var(--bd);border-radius:12px;padding:12px;border-left:5px solid var(--c)}.stat b{font-size:1.6rem;display:block}.stat span{font-size:.85rem;color:var(--mut)}
+figure{margin:0}figure img{width:100%;aspect-ratio:1;object-fit:contain;background:#000;border-radius:10px;border:1px solid var(--bd);display:block}
+figcaption{font-size:.82rem;color:var(--mut);margin-top:4px;text-align:center}
+.badge{display:inline-block;padding:4px 14px;border-radius:99px;color:#fff;font-weight:700;font-size:1.1rem}.badge.sm{font-size:.8rem;padding:2px 10px}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden;margin:6px 0 2px;max-width:320px}.bar i{display:block;height:100%}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;margin-top:12px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.note{font-size:.78rem;color:var(--mut);margin-top:12px}
+.demo{font-size:.75rem;background:var(--bd);color:var(--mut);border-radius:6px;padding:2px 8px;margin-left:8px}
+.h{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd)}.h:last-child{border:0}
+.h img{width:56px;height:56px;border-radius:8px;object-fit:cover;background:#000}.h div{flex:1;min-width:0;font-size:.88rem}.h small{color:var(--mut)}
+ol{padding-left:20px;margin:8px 0 0}li{margin:6px 0;font-size:.92rem}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s .7s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<nav id="nav" hidden>
+ <a class="brand" href="#home">Kidney<span>Scan</span></a><span class="sp"></span>
+ <a class="l" href="#home">Home</a><a class="l" href="#analyze">Analyze</a><a class="l" href="#history">History</a><a class="l" href="#about">About</a>
+ <span class="u" id="who"></span><button class="ghost" id="out" style="padding:6px 12px">Log out</button>
+</nav>
+<main>
+
+<section data-v="login" class="auth card">
+ <div class="brand" style="font-size:1.6rem">Kidney<span>Scan</span> AI</div>
+ <p class="s" id="atitle">Log in to analyze kidney CT images.</p>
+ <div id="nmw" hidden><label for="nm">Name</label><input type="text" id="nm" autocomplete="name"></div>
+ <label for="em">Email</label><input type="email" id="em" autocomplete="email">
+ <label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password">
+ <div class="err" id="aerr" hidden></div>
+ <button class="w" id="authgo">Log in</button>
+ <p class="s" style="margin-top:14px;text-align:center" id="sw"></p>
+ <p class="note">Demo login: accounts are stored only in this browser. Real authentication would need backend support.</p>
+</section>
+
+<section data-v="home">
+ <h2 id="hello"></h2><p class="s">Your scan summary and quick actions.</p>
+ <div class="grid stats" id="stats"></div>
+ <div class="card" style="margin-top:16px"><b>Ready to analyze a scan?</b>
+  <p class="s">Upload a CT image and get the predicted class, mask and Grad-CAM.</p>
+  <div class="row"><button onclick="location.hash='analyze'">New analysis</button><button class="ghost" onclick="location.hash='about'">How it works</button></div></div>
+</section>
+
+<section data-v="analyze">
+ <h2>Analyze CT image</h2><p class="s">Upload a JPG or PNG kidney CT slice.</p>
+ <div class="card" style="margin-top:12px">
+  <div id="drop" tabindex="0"><b>Tap or drop a CT image here</b>JPG or PNG, up to 10 MB</div>
+  <input type="file" id="file" accept="image/*" hidden>
+  <div class="err" id="err" role="alert" hidden></div>
+  <div id="prevbox" hidden><img id="prev" alt="Selected CT preview"><div><div id="fname"></div>
+   <div class="row"><button id="go">Analyze image</button><button class="ghost" id="clr">Remove</button></div></div></div>
+ </div>
+ <div class="card" id="res" hidden style="margin-top:16px"></div>
+</section>
+
+<section data-v="history">
+ <h2>History</h2><p class="s">Your previous predictions (saved in this browser).</p>
+ <div class="card" style="margin-top:12px"><div id="hlist"></div>
+ <div class="row"><button class="ghost" id="hclr">Clear history</button></div></div>
+</section>
+
+<section data-v="about">
+ <h2>About</h2><p class="s">Kidney CT classification and segmentation – CLS-411, Bahria University.</p>
+ <div class="card" style="margin-top:12px"><b>How it works</b>
+  <ol><li>Upload a CT image.</li><li>The classification model predicts Normal, Cyst, Tumor or Stone.</li><li>For abnormal results, the segmentation model draws a mask around the marked area.</li><li>Grad-CAM shows which regions influenced the prediction.</li><li>Normal results show no mask.</li></ol>
+  <div class="key" style="margin-top:16px"><span style="--c:#22c55e">Normal</span><span style="--c:#3b82f6">Cyst</span><span style="--c:#ef4444">Tumor</span><span style="--c:#f59e0b">Stone</span></div>
+  <p class="note">Results are model predictions for a university project, not a medical diagnosis. Please consult a doctor for medical advice.</p></div>
+</section>
+</main>
+
+<script>
+// ===== Config: change to your FastAPI address =====
+const API_URL="http://localhost:8000/predict";
+const COL={Cyst:"#3b82f6",Tumor:"#ef4444",Stone:"#f59e0b",Normal:"#22c55e"};
+const $=id=>document.getElementById(id);
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let user=ls.get('ks_user',null),file=null,mode='in';
+
+/* ---------- Router ---------- */
+function route(){let r=location.hash.slice(1)||'home';
+ if(!user)r='login';else if(r==='login')r='home';
+ if(!['login','home','analyze','history','about'].includes(r))r='home';
+ document.querySelectorAll('[data-v]').forEach(s=>s.hidden=s.dataset.v!==r);
+ $('nav').hidden=!user;
+ document.querySelectorAll('nav a.l').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+r));
+ if(user)$('who').textContent=user.n;
+ if(r==='home')renderHome();if(r==='history')renderHist();window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ---------- Auth (demo, browser-only) ---------- */
+function setMode(m){mode=m;$('nmw').hidden=m==='in';$('authgo').textContent=m==='in'?'Log in':'Create account';
+ $('atitle').textContent=m==='in'?'Log in to analyze kidney CT images.':'Create an account to get started.';
+ $('sw').innerHTML=m==='in'?'New here? <a class="t" id="tg">Create account</a>':'Already have an account? <a class="t" id="tg">Log in</a>';
+ $('tg').onclick=()=>{setMode(m==='in'?'up':'in');aerr('')}}
+const aerr=m=>{$('aerr').textContent=m||'';$('aerr').hidden=!m};
+$('authgo').onclick=()=>{const e=$('em').value.trim().toLowerCase(),p=$('pw').value,n=$('nm').value.trim();
+ if(!/^\S+@\S+\.\S+$/.test(e))return aerr('Please enter a valid email address.');
+ if(p.length<6)return aerr('Password must be at least 6 characters.');
+ const us=ls.get('ks_users',{});
+ if(mode==='up'){if(!n)return aerr('Please enter your name.');if(us[e])return aerr('An account with this email already exists. Please log in.');us[e]={n,p:btoa(p)};ls.set('ks_users',us)}
+ else if(!us[e]||us[e].p!==btoa(p))return aerr('Incorrect email or password.');
+ user={e,n:us[e]?us[e].n:n};ls.set('ks_user',user);aerr('');$('pw').value='';location.hash='home';route()};
+$('out').onclick=()=>{user=null;ls.set('ks_user',null);clearFile();location.hash='login';route()};
+
+/* ---------- Home & History ---------- */
+const hk=()=>'ks_h_'+user.e;
+function renderHome(){$('hello').textContent='Welcome, '+user.n;const h=ls.get(hk(),[]);
+ const c=k=>h.filter(x=>x.cls===k).length;
+ $('stats').innerHTML=[['Total scans',h.length,'#64748b'],['Normal',c('Normal'),COL.Normal],['Cyst',c('Cyst'),COL.Cyst],['Tumor',c('Tumor'),COL.Tumor],['Stone',c('Stone'),COL.Stone]]
+ .map(s=>'<div class="stat" style="--c:'+s[2]+'"><b>'+s[1]+'</b><span>'+s[0]+'</span></div>').join('')}
+function renderHist(){const h=ls.get(hk(),[]);
+ $('hlist').innerHTML=h.length?h.map(x=>'<div class="h"><img src="'+x.th+'" alt=""><div><b>'+x.name.replace(/</g,'&lt;')+'</b><br><small>'+new Date(x.t).toLocaleString()+' · '+Math.round(x.score*1000)/10+'%</small></div><span class="badge sm" style="background:'+COL[x.cls]+'">'+x.cls+'</span></div>').join(''):'<p class="s">No scans yet. Analyze an image to see it here.</p>';
+ $('hclr').hidden=!h.length}
+$('hclr').onclick=()=>{ls.set(hk(),[]);renderHist()};
+function save(d){const c=document.createElement('canvas');c.width=c.height=64;try{c.getContext('2d').drawImage($('prev'),0,0,64,64)}catch(e){}
+ const h=ls.get(hk(),[]);h.unshift({t:Date.now(),name:file.name,cls:d.predicted_class,score:d.score,th:c.toDataURL('image/jpeg',.6)});ls.set(hk(),h.slice(0,30))}
+
+/* ---------- Analyze ---------- */
+const err=m=>{$('err').textContent=m||'';$('err').hidden=!m};
+function clearFile(){file=null;$('file').value='';$('prevbox').hidden=true;$('res').hidden=true}
+function pick(f){err('');$('res').hidden=true;if(!f)return;
+ if(!['image/jpeg','image/png'].includes(f.type)){clearFile();err('Unsupported file “'+f.name+'”. Please upload a JPG or PNG CT image.');return}
+ if(f.size>10*1024*1024){clearFile();err('File is too large. Maximum size is 10 MB.');return}
+ file=f;$('prev').src=URL.createObjectURL(f);$('fname').textContent=f.name;$('prevbox').hidden=false}
+$('drop').onclick=()=>$('file').click();
+$('drop').onkeydown=e=>{if(e.key==='Enter')$('file').click()};
+$('file').onchange=e=>pick(e.target.files[0]);
+['dragover','dragenter'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.add('over')}));
+['dragleave','drop'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.remove('over')}));
+$('drop').addEventListener('drop',e=>pick(e.dataTransfer.files[0]));
+$('clr').onclick=()=>{clearFile();err('')};
+$('go').onclick=async()=>{if(!file)return;err('');const b=$('go');b.disabled=true;b.innerHTML='<span class="spin"></span>Analyzing…';
+ try{let data,demo=false;
+  try{const fd=new FormData();fd.append('file',file);const r=await fetch(API_URL,{method:'POST',body:fd});
+   const j=await r.json().catch(()=>({}));if(!r.ok)throw{server:true,msg:j.detail||j.error||'The server rejected this file.'};data=j}
+  catch(e){if(e&&e.server)throw e;demo=true;data=await makeDemo(file)}
+  show(data,demo);save(data)}
+ catch(e){err(e.msg||'Something went wrong. Please try again.')}
+ b.disabled=false;b.textContent='Analyze image'};
+const fig=(s,c)=>'<figure><img src="'+s+'" alt="'+c+'"><figcaption>'+c+'</figcaption></figure>';
+function show(d,demo){const c=d.predicted_class,col=COL[c],pct=Math.round(d.score*1000)/10,ab=c!=='Normal';
+ let h='<div><span class="badge" style="background:'+col+'">'+c+'</span>'+(demo?'<span class="demo">Demo mode – no backend connected</span>':'')+
+ '<div style="margin-top:10px;font-size:.9rem;color:var(--mut)">Model score: <b style="color:var(--tx)">'+pct+'%</b></div><div class="bar"><i style="width:'+pct+'%;background:'+col+'"></i></div></div><div class="grid">'+fig($('prev').src,'Original image');
+ if(ab)h+=fig(d.mask,'Predicted mask')+fig(d.highlighted,'Highlighted image')+fig(d.gradcam,'Grad-CAM');
+ h+='</div>';
+ h+=ab?'<div class="key"><b>Colour key:</b>'+['Cyst','Tumor','Stone'].map(k=>'<span style="--c:'+COL[k]+'">'+k+'</span>').join('')+'<span style="--c:#000;outline:1px solid var(--bd)">Background</span></div>':'<p class="note" style="font-size:.9rem">No abnormal area detected, so no mask is shown.</p>';
+ h+='<p class="note">This is a model prediction for a university project, not a medical diagnosis.</p>';
+ $('res').innerHTML=h;$('res').hidden=false;$('res').scrollIntoView({behavior:'smooth'})}
+
+/* ---------- Demo mode (only when backend unreachable) ---------- */
+function makeDemo(f){return new Promise(res=>{const im=new Image();im.onload=()=>{
+ let h=0;for(const ch of f.name)h=(h*31+ch.charCodeAt(0))>>>0;
+ const r=()=>{h=(h*1664525+1013904223)>>>0;return h/4294967296};
+ const n=f.name.toLowerCase(),L=['Normal','Cyst','Tumor','Stone'],c=L.find(k=>n.includes(k.toLowerCase()))||L[Math.floor(r()*4)];
+ const S=256,mk=()=>{const k=document.createElement('canvas');k.width=k.height=S;return k},x=r()*110+70,y=r()*110+70,rx=14+r()*22,ry=14+r()*22,col=COL[c];
+ const A=mk(),B=mk(),C=mk(),a=A.getContext('2d'),b=B.getContext('2d'),g=C.getContext('2d');
+ b.fillStyle='#000';b.fillRect(0,0,S,S);b.fillStyle=col;b.beginPath();b.ellipse(x,y,rx,ry,0,0,7);b.fill();
+ a.drawImage(im,0,0,S,S);a.fillStyle=col+'66';a.beginPath();a.ellipse(x,y,rx,ry,0,0,7);a.fill();a.strokeStyle=col;a.lineWidth=2;a.stroke();
+ g.drawImage(im,0,0,S,S);const gr=g.createRadialGradient(x,y,2,x,y,rx*2.4);gr.addColorStop(0,'rgba(255,0,0,.8)');gr.addColorStop(.5,'rgba(255,200,0,.45)');gr.addColorStop(1,'rgba(0,0,255,0)');g.fillStyle=gr;g.fillRect(0,0,S,S);
+ setTimeout(()=>res({predicted_class:c,score:.82+r()*.17,mask:B.toDataURL(),highlighted:A.toDataURL(),gradcam:C.toDataURL()}),700)};
+ im.src=URL.createObjectURL(f)})}
+
+setMode('in');route();
+</script></body></html>
